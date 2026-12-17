@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Rastreo Continuo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="block" color="success" (click)="iniciarRastreo()" [disabled]="rastreoActivo">
+    Iniciar Rastreo
+  </ion-button>
+  <ion-button expand="block" color="danger" (click)="detenerRastreo()" [disabled]="!rastreoActivo">
+    Detener Rastreo
+  </ion-button>
+
+  <ion-text color="danger" *ngIf="errorRastreo">
+    <p>{{ errorRastreo }}</p>
+  </ion-text>
+
+  <ion-card *ngIf="rastreoActivo || lat !== 0">
+    <ion-card-content>
+      <p><strong>Latitud:</strong> {{ lat }}</p>
+      <p><strong>Longitud:</strong> {{ lng }}</p>
+      <p><strong>Velocidad:</strong> {{ speed }} m/s</p>
+      <p><strong>Distancia a zona:</strong> {{ distancia }} m</p>
+      <p><strong>Dentro del geofence:</strong> {{ enZona ? 'Sí' : 'No' }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

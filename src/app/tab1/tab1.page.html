@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Ubicación y Mapa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="cargarUbicacion()">Obtener Ubicación Actual</ion-button>
+
+  <ion-text color="danger" *ngIf="errorMsg">
+    <p><strong>Error:</strong> {{ errorMsg }}</p>
+  </ion-text>
+
+  <ion-card *ngIf="lat !== null && lng !== null">
+    <ion-card-content>
+      <p><strong>Latitud:</strong> {{ lat }}</p>
+      <p><strong>Longitud:</strong> {{ lng }}</p>
+      <p><strong>Precisión:</strong> {{ accuracy }} m</p>
+      <p><strong>Geofence ({{ zona.nombre }}, {{ zona.radius }} m):</strong>
+        <ion-badge [color]="dentroZona ? 'success' : 'medium'">
+          {{ dentroZona ? 'DENTRO' : 'FUERA' }} ({{ distanciaZona }} m)
+        </ion-badge>
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <div id="map" style="height: 350px; width: 100%; border-radius: 8px; margin-top: 12px;"></div>
+</ion-content>
